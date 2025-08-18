@@ -38,7 +38,7 @@ class CoordinateProcessor:
 
     def apply_offset(self, x_offset, y_offset):
         """应用坐标偏移"""
-        self.coords = [(x + x_offset, y + y_offset) for x, y in self.coords]
+        self.coords = [(x - x_offset, y - y_offset) for x, y in self.coords]
 
     def close_loop(self):
         """闭合坐标环"""

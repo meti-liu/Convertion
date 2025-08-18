@@ -40,7 +40,7 @@ class CoordinateProcessor:
     def apply_offset(self, x_offset, y_offset):
         """应用坐标偏移（修复顺序）"""
         # 先应用偏移，后镜像
-        self.raw_coords = [(x + x_offset, y + y_offset) for x, y in self.coords]
+        self.raw_coords = [(x - x_offset, y - y_offset) for x, y in self.coords]
 
     def process_intersection(self):
         """处理交点（新增方法）"""

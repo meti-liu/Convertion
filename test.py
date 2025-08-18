@@ -124,19 +124,18 @@ for coords in coords_up:
 final_coords_up = []
 for i in range(len(coords_up_flipped)):
     x_offset, y_offset = offsets_up[i]
-    final_coords_up.append([(x + x_offset, y + y_offset) for x, y in coords_up_flipped[i]])
+    final_coords_up.append([(x - x_offset, y - y_offset) for x, y in coords_up_flipped[i]])
 
 final_coords_down = []
 for i in range(len(coords_down)):
     x_offset, y_offset = offsets_down[i]
-    final_coords_down.append([(x + x_offset, y + y_offset) for x, y in coords_down[i]])
+    final_coords_down.append([(x - x_offset, y - y_offset) for x, y in coords_down[i]])
 
 # 读取并处理ADR文件
 pin_list = read_adr_file(adr_file)
 pin_list_A = [pin for pin in pin_list if pin.side == 'A']
 pin_list_B = [pin for pin in pin_list if pin.side == 'B']
 
-# --- Step 3: 绘图 ---
 
 # 绘制 Up Jig
 plt.figure(figsize=(10, 10))
